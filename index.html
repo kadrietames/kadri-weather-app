@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kadri Weather App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { transition: background 1.2s ease; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.6s ease forwards; }
+    body.clear        { background: linear-gradient(170deg, #f7971e, #ffd200, #ffe066); }
+    body.clouds       { background: linear-gradient(170deg, #4a5568, #718096, #a0aec0); }
+    body.rain         { background: linear-gradient(170deg, #1a365d, #2a4a7f, #3182ce); }
+    body.thunderstorm { background: linear-gradient(170deg, #1a1a2e, #2d2d44, #4a4a6a); }
+    body.snow         { background: linear-gradient(170deg, #bee3f8, #90cdf4, #ebf8ff); }
+    body.mist         { background: linear-gradient(170deg, #606c88, #8a9bb5, #b8c5d6); }
+    body.default      { background: linear-gradient(170deg, #1a6bb5, #2e8bc0, #5ba3d0, #87ceeb); }
+  </style>
+</head>
+
+<body class="default min-h-screen flex flex-col items-center p-4 pb-10">
+
+  <!-- Everything is wrapped in this centered container -->
+  <div class="w-full max-w-sm mx-auto flex flex-col items-center">
+
+    <!-- App Title -->
+    <h1 class="text-white text-2xl font-bold mt-6 mb-4 tracking-wide text-center w-full">
+      ☁️ Kadri Weather App
+    </h1>
+
+    <!-- Search Bar -->
+    <div class="flex gap-2 w-full mb-6">
+      <input
+        id="city-input"
+        type="text"
+        placeholder="Search city..."
+        class="flex-1 bg-white/25 backdrop-blur-md border border-white/30 rounded-full px-5 py-3 text-white placeholder-white/70 outline-none text-sm"
+      />
+      <button
+        id="search-btn"
+        class="bg-white/25 backdrop-blur-md border border-white/30 rounded-full px-5 py-3 text-white font-semibold text-sm hover:bg-white/40 transition cursor-pointer"
+      >
+        Search
+      </button>
+    </div>
+
+    <!-- Main Weather Display -->
+    <div id="weather-main" class="hidden text-center text-white w-full fade-in">
+      <p class="text-xs uppercase tracking-widest opacity-70 mb-1">📍 Current Weather</p>
+      <h2 id="city-name" class="text-4xl font-light mb-2"></h2>
+      <p id="temperature" class="text-8xl font-thin leading-none my-3"></p>
+      <p id="condition" class="text-xl capitalize opacity-90 mb-2"></p>
+      <p id="high-low" class="text-lg opacity-75 mb-6"></p>
+    </div>
+
+    <!-- Forecast Card -->
+    <div id="forecast-card" class="hidden w-full bg-white/15 backdrop-blur-xl rounded-3xl border border-white/20 overflow-hidden mb-4 fade-in">
+
+      <!-- Hourly -->
+      <div class="border-b border-white/15 py-4">
+        <p class="text-xs font-semibold uppercase tracking-widest text-white/60 px-4 mb-3">⏱ Hourly Forecast</p>
+        <div id="hourly-scroll" class="flex overflow-x-auto no-scrollbar gap-5 px-4 pb-2"></div>
+      </div>
+
+      <!-- Daily -->
+      <div id="daily-section" class="py-2"></div>
+
+    </div>
+
+    <!-- Extra Info Tiles -->
+    <div id="extra-info" class="hidden grid grid-cols-2 gap-3 w-full fade-in">
+
+      <div class="bg-white/15 backdrop-blur-xl rounded-2xl border border-white/20 p-4 text-white">
+        <p class="text-xs font-semibold uppercase tracking-widest opacity-60 mb-2">💧 Humidity</p>
+        <p id="humidity" class="text-3xl font-light"></p>
+      </div>
+
+      <div class="bg-white/15 backdrop-blur-xl rounded-2xl border border-white/20 p-4 text-white">
+        <p class="text-xs font-semibold uppercase tracking-widest opacity-60 mb-2">💨 Wind</p>
+        <p id="wind" class="text-3xl font-light"></p>
+      </div>
+
+      <div class="bg-white/15 backdrop-blur-xl rounded-2xl border border-white/20 p-4 text-white">
+        <p class="text-xs font-semibold uppercase tracking-widest opacity-60 mb-2">🌡 Feels Like</p>
+        <p id="feels-like" class="text-3xl font-light"></p>
+      </div>
+
+      <div class="bg-white/15 backdrop-blur-xl rounded-2xl border border-white/20 p-4 text-white">
+        <p class="text-xs font-semibold uppercase tracking-widest opacity-60 mb-2">👁 Visibility</p>
+        <p id="visibility" class="text-3xl font-light"></p>
+      </div>
+
+    </div>
+
+  </div><!-- end container -->
+
+  <script src="app.js"></script>
+</body>
+</html>
